@@ -15,6 +15,7 @@
 | [05-huggingface-rsi.md](./05-huggingface-rsi.md) | 增补：Hugging Face 官方与社区博文核实。官方主线是 Agentic RL（TRL / OpenEnv / harness adapters）；RSI 讨论主要在社区文（RI≠RSI、Reef、RoboRSI） |
 | [06-personal-rsi-agents.md](./06-personal-rsi-agents.md) | 增补：有没有个人 RSI Agent。结论已按 Prime Agent 校正：最接近可安装的完整自我改进编码 Agent 是 prime-agent；仍没有「又好用又有密封 hold-out」的日常助手 |
 | [07-prime-agent-and-similar.md](./07-prime-agent-and-similar.md) | 增补：[PrimeIntellect-ai/prime-agent](https://github.com/PrimeIntellect-ai/prime-agent) 拆解，以及 GitHub 同类 RSI Agent 检索 |
+| [08-stage0-usage.md](./08-stage0-usage.md) | 阶段 0/1 使用说明：`rsi.yaml` 字段、非补偿判据表、归档与回滚（实现后的操作文档） |
 | [blog/](./blog/) | 技术博客（源码深读）：[Prime Agent 架构](./blog/prime-agent-architecture.md)；[07 第三方 clone 源码对照](./blog/thirdparty-rsi-agents-source-review.md)（2026-12-05） |
 
 ## 一页结论

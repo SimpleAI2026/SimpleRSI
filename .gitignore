@@ -34,7 +34,9 @@ Thumbs.db
 *.swp
 *~
 
-# Local worktrees / RSI runtime artifacts (when implementation exists)
+# Local worktrees / RSI runtime artifacts
 .rsi/worktrees/
 .rsi/tmp/
+.rsi/archive/
+.rsi/memory/
 *.log
