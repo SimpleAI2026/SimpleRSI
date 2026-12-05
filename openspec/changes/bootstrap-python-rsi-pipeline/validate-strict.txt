@@ -1,0 +1,1 @@
+Change 'bootstrap-python-rsi-pipeline' is valid

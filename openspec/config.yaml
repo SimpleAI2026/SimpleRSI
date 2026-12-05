@@ -1,0 +1,41 @@
+schema: spec-driven
+
+context: |
+  SimpleRSI：可适配任意工程的 Python 自迭代 RSI 管线（冻结权重 MVP）。
+  所有产物用简体中文；change-id 用 kebab-case（动词开头）。
+  保留 OpenSpec 结构标题与 SHALL / MUST 关键字为英文。
+
+  目录边界：openspec/ 是唯一活动计划；docs/ 是调研；thirdparty/ 只读参考且不提交；
+  未批准 change 前不得实现 src/ 业务管线。
+
+  架构硬约束：薄核心循环 + ProjectAdapter + 声明式 rsi.yaml；git worktree 隔离；
+  Evaluator / hold-out 对 Mutator 只读；非补偿 Gate + hold-out；Mutator 必须绑定
+  Trace / 假设 / 编辑预算；不要 fork prime-agent 当内核。状态机参考
+  thirdparty/prime-agent、pi-continual-harness、dsh-continual-harness；门控/外环对照
+  kamil-harness、continual-coder、OpenRsi。调研事实见 docs/03、docs/07 与 docs/blog。
+
+  纯重构 / 工具 / 文档类变更在 .openspec.yaml 设 skip_specs: true，不为通过校验编造需求；
+  行为变化必须有 delta spec。
+
+rules:
+  proposal:
+    - 明确为什么做、做什么、明确不做的范围
+    - 写明如何吸收 thirdparty 参考（状态机 vs 门控对照），禁止空话堆砌
+  design:
+    - 必须覆盖包结构、核心抽象、rsi.yaml、状态机借鉴、门控/外环对照与阶段划分
+    - 最优路径需要确定性评价器，不能只靠模型自评
+  tasks:
+    - 任务可执行、可勾选；标注「待用户批准后实施」
+    - 不要在 tasks 里夹带已完成的业务实现声称
+  specs:
+    - 每个 Requirement 至少一个 Scenario
+    - 用 ADDED/MODIFIED/REMOVED Requirements 语法
+
+operations:
+  apply:
+    guidance:
+      - 仅在用户明确批准该 change 后实施
+      - 不修改 thirdparty/；不提交 thirdparty/
+  archive:
+    guidance:
+      - 归档前确认 tasks 完成且 validate --strict 通过
