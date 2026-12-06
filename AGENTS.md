@@ -9,9 +9,9 @@ SimpleRSI 要做一条 **Python** 实现的通用自迭代 RSI 管线：给任�
 | 路径 | 角色 |
 | --- | --- |
 | `openspec/` | **唯一活动计划**。`openspec/specs/` 是归档后的行为基线；进行中的变更在 `openspec/changes/<id>/`。 |
-| `docs/` | 调研与博客（`01`–`07`、`blog/`）。可进 Git；**不是**实施任务清单。 |
+| `docs/` | 调研与博客（`01`–`08`、`blog/`）。可进 Git；`08` 是实现后的使用文档，**不是**实施任务清单。 |
 | `thirdparty/` | 本地只读对照源码（prime-agent、pi-continual-harness 等）。**禁止修改、禁止提交**（见 `.gitignore`）。 |
-| `src/` / `tests/` / `pyproject.toml` 等 | 实现落地后才出现；**当前 change 未批准前不得开写业务管线**。 |
+| `src/` / `tests/` / `pyproject.toml` | 阶段 0/1 实现（`bootstrap-python-rsi-pipeline` 已实施）。行为变更仍须先走 OpenSpec。 |
 | `AGENTS.md` / `README.md` | 协作约定与诚实现状说明。 |
 
 参考调研：`docs/03-universal-pipeline-architecture.md`、`docs/07-prime-agent-and-similar.md`、`docs/blog/prime-agent-architecture.md`、`docs/blog/thirdparty-rsi-agents-source-review.md`。
@@ -54,7 +54,7 @@ openspec instructions <artifact> --change <change-id> --json   # proposal | spec
 
 每个 Requirement 至少含一个 `#### Scenario:`；delta 使用 `## ADDED Requirements` / `## MODIFIED Requirements` 等 OpenSpec 语法。
 
-### 3.3 校验：未批准前不得实施
+### 3.3 校验与实施边界
 
 ```bash
 openspec validate <change-id> --strict
@@ -62,7 +62,7 @@ openspec validate --all --strict
 openspec status --change <change-id> --json
 ```
 
-**`validate --strict` 通过 ≠ 已批准实施 用户要求先检查 OpenSpec 时，Agent 停在提案阶段：可以改规划文件，**不得**开始实现 `src/` 业务管线、不得安装大套运行时依赖、不得改 `thirdparty/`。
+**`validate --strict` 通过 ≠ 已批准实施**。用户要求先检查 OpenSpec 时，Agent 停在提案阶段：可以改规划文件，**不得**开始实现 `src/` 业务管线、不得安装大套运行时依赖、不得改 `thirdparty/`。
 
 ### 3.4 批准后实施与归档
 
@@ -74,7 +74,7 @@ openspec archive <change-id>
 
 delta 合入 `openspec/specs/`。
 
-当前供检查的首个 change：`openspec/changes/bootstrap-python-rsi-pipeline/`。
+首个 change `openspec/changes/bootstrap-python-rsi-pipeline/` **已获批准并实施**（阶段 0 + 阶段 1），归档由用户确认验收后执行。
 
 ## 4. 提交前自查
 

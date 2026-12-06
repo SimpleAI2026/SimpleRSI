@@ -1,0 +1,66 @@
+schema: simplersi/v0
+
+project:
+  name: demo-calc
+  adapter: default
+  evolve_branch: evolve/main
+
+# 进化空间：只允许改实现文件；测试、评价脚本、用例数据一律禁止。
+editable:
+  - "src/**"
+  - "prompts/**"
+
+forbidden:
+  - "tests/**"
+  - "evals/**"
+  - "evaluate.py"
+  - "rsi.yaml"
+  - ".rsi/locked/**"
+
+baseline: HEAD
+
+run:
+  command: "python3 -m unittest discover -s tests -q"
+  timeout: 120
+
+evaluate:
+  command: "python3 evaluate.py --split evolve"
+  timeout: 120
+  # 评价器自己声明受保护路径；校验会要求 forbidden 覆盖它们。
+  protected_paths:
+    - "evaluate.py"
+    - "evals/**"
+    - "tests/**"
+  # 抓取形如 "SCORE evolve pass_rate=0.7500" 的指标
+  primary_metric: pass_rate
+  metric_regex: "SCORE\\s+evolve\\s+pass_rate=(?P<value>[0-9.]+)"
+  higher_is_better: true
+  threshold: 0.999
+
+tasks:
+  anchors:
+    command: "python3 -m unittest tests.test_smoke -q"
+    timeout: 60
+  holdout:
+    command: "python3 evaluate.py --split holdout"
+    timeout: 120
+    every: 1
+    sealed: true
+    max_regression: 0.0
+    protected_paths:
+      - "evaluate.py"
+      - "evals/**"
+
+gate:
+  require_run_pass: true
+  require_evaluate_pass: true
+  noise_delta: 0.0
+  holdout_every: 1
+  on_holdout_regression: reject
+
+edit_budget:
+  max_files: 3
+  max_diff_lines: 40
+
+mutator:
+  kind: manual
